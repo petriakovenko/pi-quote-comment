@@ -1,0 +1,9 @@
+{
+	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
+	"name": "local.quote-comment",
+	"version": "0.1.0",
+	"title": "Quote & comment",
+	"description": "Select any part of an assistant response, click Quote, and add a comment — repeatedly — building cited quotes with your comments in the composer.",
+	"icon": "forum",
+	"requires": ["pi.transcript"]
+}

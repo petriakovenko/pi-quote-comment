@@ -1,0 +1,160 @@
+/*
+ * Floating "Quote" action pill and inline comment popover for quoting selected parts of assistant responses.
+ * Uses Elanor semantic tokens so light, dark, high-contrast and forced-colors themes stay native.
+ */
+
+.pill {
+	position: fixed;
+	z-index: var(--semantic-number-layer-floating);
+	display: inline-flex;
+	align-items: center;
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-edge);
+	border-radius: var(--semantic-dimension-radius-small);
+	background: var(--semantic-color-background-surface);
+	box-shadow: var(--semantic-shadow-popup);
+	animation: enter 110ms ease-out;
+}
+
+.pillButton {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	padding-block: var(--semantic-dimension-space-padding-x-small);
+	padding-inline: var(--semantic-dimension-space-control-padding-inline-small);
+	border: 0;
+	border-radius: var(--semantic-dimension-radius-small);
+	background: transparent;
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-secondary);
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.pillButton svg {
+	flex: none;
+	inline-size: 1rem;
+	block-size: 1rem;
+	color: var(--semantic-color-icon-primary);
+}
+
+/* A finger needs a taller target than a mouse. */
+@media (pointer: coarse) {
+	.pillButton {
+		min-block-size: var(--semantic-dimension-size-medium);
+	}
+}
+
+@media (hover: hover) {
+	.pillButton:hover {
+		background: var(--semantic-color-background-fill-ghost-neutral-hover);
+	}
+}
+
+.pillButton:active {
+	background: var(--semantic-color-background-fill-ghost-neutral-active);
+}
+
+.pillButton:focus-visible {
+	outline: var(--semantic-dimension-border-width-focus-ring) solid var(--semantic-color-focus-ring);
+	outline-offset: 1px;
+}
+
+.popover {
+	position: fixed;
+	z-index: var(--semantic-number-layer-floating);
+	display: flex;
+	flex-direction: column;
+	gap: var(--semantic-dimension-space-gap-small);
+	inline-size: min(24rem, calc(100vw - 24px));
+	padding: var(--semantic-dimension-space-padding-small);
+	border: var(--semantic-dimension-border-width-default) solid var(--semantic-color-border-edge);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+	box-shadow: var(--semantic-shadow-popup);
+	color: var(--semantic-color-text-primary);
+	font: var(--semantic-typography-ui-primary);
+	animation: enter 130ms ease-out;
+}
+
+.header {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.quote {
+	flex: 1;
+	min-inline-size: 0;
+	margin: 0;
+	padding-inline-start: var(--semantic-dimension-space-padding-small);
+	border-inline-start: var(--semantic-dimension-border-width-medium) solid var(--semantic-color-border-secondary);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+}
+
+.textarea {
+	inline-size: 100%;
+	min-block-size: 4.5rem;
+	max-block-size: 12rem;
+	resize: vertical;
+}
+
+.footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.hint {
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-tertiary);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+@media (pointer: coarse), (width < 32rem) {
+	.hint {
+		display: none;
+	}
+
+	.footer {
+		justify-content: flex-end;
+	}
+}
+
+.actions {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+@keyframes enter {
+	from {
+		opacity: 0;
+		transform: translateY(2px) scale(0.98);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pill,
+	.popover {
+		animation: none;
+	}
+}
+
+/* Soft highlight painted over the selected passage while the comment popover is open. */
+::highlight(local-quote-comment-active) {
+	background-color: var(--semantic-color-background-fill-ghost-warning-hover);
+}
