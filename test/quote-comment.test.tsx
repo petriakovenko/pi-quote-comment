@@ -83,9 +83,10 @@ it("quotes multiple selected response parts with comments into the composer", as
 	await page.user.keyboard("{Enter}");
 	await waitFor(() => assert.ok(document.querySelector("[data-quote-comment-popover]") === null));
 
-	// Verify first quote + comment landed in the composer prompt.
+	// Verify first quote + comment landed in the composer prompt and focus moved to it.
 	await waitFor(() => {
 		assert.equal(prompt.textContent?.trim(), "> store drafts in SQLite\n\nLet's use Postgres instead.");
+		assert.equal(document.activeElement, prompt, "focus moves to composer after Enter");
 	});
 
 	// 3. Select code block excerpt -> click Quote -> add second comment with Add button.
@@ -107,7 +108,7 @@ it("quotes multiple selected response parts with comments into the composer", as
 	await page.user.click(document.querySelector<HTMLButtonElement>("[data-quote-comment-add]")!);
 	await waitFor(() => assert.ok(document.querySelector("[data-quote-comment-popover]") === null));
 
-	// Both cited excerpts with comments are visible in the composer input.
+	// Both cited excerpts with comments are visible in the composer input, with focus/caret at the end.
 	await waitFor(() => {
 		assert.equal(
 			prompt.textContent?.trim(),
@@ -123,6 +124,16 @@ it("quotes multiple selected response parts with comments into the composer", as
 				"",
 				"Use exponential backoff, max 3 retries.",
 			].join("\n"),
+		);
+		assert.equal(document.activeElement, prompt, "focus moves to composer after clicking Add");
+	});
+
+	// Typing immediately appends at the end of the composer.
+	await page.user.keyboard(" Thanks!");
+	await waitFor(() => {
+		assert.ok(
+			prompt.textContent?.trim().endsWith("Use exponential backoff, max 3 retries. Thanks!"),
+			"caret is placed at the end of the composer",
 		);
 	});
 });

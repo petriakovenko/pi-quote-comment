@@ -258,12 +258,9 @@ function ActiveSelectionQuote(props: {
 		const entry = formatQuoteEntry(now.selection.text, comment);
 		actions.insert(`${prefix}${entry}`, { at: "end" });
 		window.getSelection()?.removeAllRanges();
-		const hasComment = comment.trim() !== "";
 		setMode(IDLE);
 		setComment("");
-		// Without a comment, move focus into the composer so the user can type directly beneath the quote;
-		// with a comment, keep reading position and focus undisturbed so they can quote another part right away.
-		if (!hasComment) actions.focus({ at: "end" });
+		actions.focus({ at: "end" });
 	}, [actions, comment]);
 
 	const onCommentKeyDown = useCallback(
